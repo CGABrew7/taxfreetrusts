@@ -2,12 +2,13 @@
   {
     "name": "South Dakota",
     "slug": "south-dakota",
-    "dateModified": "2026-11-07",
-    "dateLabel": "November 7, 2026",
+    "dateModified": "2026-12-03",
+    "dateLabel": "December 3, 2026",
+    "h1": "South Dakota living trust",
     "seoTitle": "South Dakota trust cost and sole trustee | TaxFreeTrusts",
-    "seoDescription": "South Dakota does not set a living trust price. You can be the sole trustee if the trust provides for a successor. There is no inheritance tax or estate tax.",
+    "seoDescription": "South Dakota does not set a living trust price. You can be the sole trustee if the trust provides for a successor. No inheritance tax or estate tax.",
     "headline": "South Dakota trust cost and sole trustee",
-    "lede": "South Dakota does not set a price for a living trust, and the Department of Revenue says the state has no inheritance tax and no estate tax. SDCL 55-1-15 lets the trustor be the sole trustee and the sole beneficiary during the trustor's lifetime when the trust provides for a successor beneficiary at the trustor's death. Property left in your own name can still be a probate matter in circuit court.",
+    "lede": "A South Dakota living trust has no price set by the state. The Department of Revenue says there is no inheritance tax and no estate tax. SDCL 55-1-15 lets the trustor be the sole trustee and the sole beneficiary during the trustor's lifetime when the trust provides for a successor beneficiary at the trustor's death. Property left in your own name can still be a probate matter in circuit court.",
     "trustHeading": "Living trust cost and sole trustee",
     "trustCopy": "South Dakota does not set a price for creating a living trust. SDCL 55-1-15 says a trust which provides for one or more successor beneficiaries upon the death of the trustor is not invalid, merged, or terminated if the trustor is the sole trustee and the sole beneficiary during the trustor's lifetime. SDCL 55-1-4 creates an express trust by words or acts that show an intention to create a trust and the subject, purpose, and beneficiary, and a trust that concerns real property must be evidenced in writing. Unless the terms of the trust expressly reserve a power to the settlor to revoke or modify it, SDCL 55-3-6 makes the trust irrevocable. The successor trustee handles assets titled to the trustee. Property left in your own name can still go through the circuit court.",
     "trustSource": {
@@ -67,22 +68,22 @@
     ],
     "queryFaqs": [
       {
-        "q": "How much does a living trust cost in South Dakota?",
+        "q": "How much does a South Dakota trust cost?",
         "a": "South Dakota does not set a price for creating a living trust. The commission in SDCL 29A-3-719 is probate pay for a personal representative, not a price for the trust. When a will does not provide compensation, that commission may be five percent on the first $1,000 of personal property accounted for, four percent on the amount above $1,000 up to $5,000, and two and one-half percent above $5,000. Compensation on real property is fixed by the court."
       },
       {
-        "q": "Can I be the sole trustee of a South Dakota living trust?",
+        "q": "Can I be the sole trustee in South Dakota?",
         "a": "Yes, when the trust provides for a successor beneficiary at the trustor's death. SDCL 55-1-15 says a trust which provides for one or more successor beneficiaries upon the death of the trustor is not invalid, merged, or terminated if the trustor is the sole trustee and the sole beneficiary during the trustor's lifetime."
       },
       {
-        "q": "Is a living trust revocable in South Dakota?",
-        "a": "Only if the terms reserve that power. SDCL 55-3-6 says that unless the terms of a trust expressly reserve a power to the settlor to revoke or modify the trust, the trust is irrevocable. SDCL 55-1-4 creates an express trust by words or acts that show an intention to create a trust and the subject, purpose, and beneficiary. A trust that concerns real property must be evidenced in writing."
+        "q": "What is a living trust in South Dakota?",
+        "a": "It is an express trust you create during life. SDCL 55-1-4 creates an express trust by words or acts that show an intention to create a trust and the subject, purpose, and beneficiary. A trust that concerns real property must be evidenced in writing. Unless the terms reserve a power to revoke or modify it, SDCL 55-3-6 makes the trust irrevocable. SDCL 55-1-15 lets the trustor be the sole trustee and the sole beneficiary during the trustor's lifetime when the trust provides for a successor beneficiary at the trustor's death."
       }
     ],
     "related": [
       {
         "href": "/learn-living-trust",
-        "text": "What a revocable living trust does"
+        "text": "How a living trust works after death"
       },
       {
         "href": "/learn-fund",
@@ -90,7 +91,7 @@
       },
       {
         "href": "/learn-taxes",
-        "text": "Trusts and taxes, including states with no estate tax"
+        "text": "Trust tax rates for 2026 and 2027"
       },
       {
         "href": "/states/arkansas",
@@ -103,6 +104,10 @@
       {
         "href": "/will-or-living-trust",
         "text": "Will or living trust for a house and children"
+      },
+      {
+        "href": "/best-trusts-for-families",
+        "text": "Trust types compared for a family"
       }
     ]
   },
