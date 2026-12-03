@@ -598,6 +598,7 @@ def page_for(row):
     trust_heading = clean(row.get("trustHeading") or "Living trust or probate")
     lede = clean(row.get("lede") or f"A funded revocable living trust lets the successor trustee handle assets titled to the trustee. Property left in your own name can still be a probate matter in {place(name)}.")
     dated = byline_html(row.get("dateModified"), row.get("dateLabel"))
+    h1 = clean(row.get("h1") or name)
     body = f'''{head(title, desc, url, ld)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -607,7 +608,7 @@ def page_for(row):
 <p class="crumb"><a href="/">Home</a> / <a href="/states/">States</a> / {esc(name)}</p>
 {dated}
 <p class="eyebrow">Living trust or probate</p>
-<h1>{esc(name)}</h1>
+<h1>{esc(h1)}</h1>
 <p class="lede">{esc(lede)}</p>
 </div></section>
 <div class="wrap article-grid"><article class="prose">
