@@ -786,12 +786,30 @@ CALC_JS = r'''
     if (f.kind === "fl-atty") return flAttorney(value);
     return marginal(value, f.brackets || [], f.aboveRate);
   }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function skeletonHtml() {
+    return "<div class=\"calc-skel\" aria-hidden=\"true\"><i class=\"k\"></i><i class=\"n\"></i><i class=\"w\"></i><i class=\"m\"></i><i class=\"w\"></i></div>";
+  }
+  function paint(out, html, first) {
+    out.classList.remove("is-revealing");
+    if (!first || reduce) {
+      out.innerHTML = html;
+      return;
+    }
+    out.innerHTML = "<div class=\"calc-result\">" + html + "</div>" + skeletonHtml();
+    out.classList.add("is-revealing");
+    window.setTimeout(function () {
+      out.classList.remove("is-revealing");
+      var skel = out.querySelector(".calc-skel");
+      if (skel) skel.remove();
+    }, 220);
+  }
   function render(form, slug, value) {
     var data = (window.PROBATE_CALC || {})[slug] || {};
     var out = form.querySelector(".calc-out");
     var lines = [];
     if (!(value >= 0)) {
-      out.innerHTML = "<p>Enter an amount of zero or more.</p>";
+      paint(out, "<p>Enter a dollar amount of zero or more, then choose Calculate.</p>", false);
       return;
     }
     (data.formulas || []).forEach(function (f) {
@@ -809,10 +827,16 @@ CALC_JS = r'''
       var side = value <= data.limit ? "at or under" : "over";
       lines.push("<p>That amount is " + side + " the " + money(data.limit) + " figure on this page. The statute still has conditions. The number alone does not decide the procedure.</p>");
     }
-    out.innerHTML = lines.join("");
+    var first = form.getAttribute("data-revealed") !== "1";
+    paint(out, lines.join(""), first);
+    form.setAttribute("data-revealed", "1");
   }
   document.querySelectorAll("form.calc").forEach(function (form) {
     var select = form.querySelector("select");
+    var out = form.querySelector(".calc-out");
+    if (out && !out.textContent.trim()) {
+      out.innerHTML = "<p>Enter an amount, then choose Calculate.</p>";
+    }
     function slug() {
       return select ? select.value : form.getAttribute("data-state");
     }
@@ -829,7 +853,20 @@ CALC_JS = r'''
       }
     }
     form.addEventListener("submit", go);
-    if (select) select.addEventListener("change", go);
+    if (select) select.addEventListener("change", function (event) {
+      var input = form.querySelector("input");
+      var raw = (input.value || "").replace(/[^0-9.]/g, "");
+      if (raw === "" && form.getAttribute("data-revealed") !== "1") {
+        var link = document.getElementById("calc-link");
+        if (link) {
+          var label = select.options[select.selectedIndex].text;
+          link.href = "/states/" + select.value;
+          link.textContent = "Open the " + label + " page";
+        }
+        return;
+      }
+      go(event);
+    });
   });
 })();
 '''

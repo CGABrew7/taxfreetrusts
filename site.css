@@ -259,8 +259,11 @@ h3 { font-size: clamp(22px, 2.2vw, 27px); line-height: 1.2; }
 .stamp small { display: block; font-weight: 500; font-size: 13px; }
 @media (min-width: 900px) { .stamp { justify-self: end; margin-bottom: 20px; } }
 
-.plans { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 28px 0 24px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 28px 0 24px; align-items: stretch; overflow-x: clip; }
 .plans > .plan-wrap.is-featured { order: -1; }
+html.plan-glide .plan-wrap { transform: translateX(var(--glide-from, 28px)); }
+html.plan-glide .plan-wrap.is-in { transform: none; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+html.plan-glide .plan-wrap:focus-within { transform: none; }
 @media (min-width: 1000px) {
   .plans { grid-template-columns: repeat(3, 1fr); gap: 26px; padding-top: 108px; }
   .plans > .plan-wrap[data-plan="will"] { grid-column: 1; grid-row: 1; }
@@ -426,15 +429,41 @@ table.compare { width: 100%; min-width: 640px; border-collapse: collapse; font-s
 .planner { padding: clamp(32px, 5vw, 60px) 0 clamp(64px, 8vw, 100px); }
 .planner-head { display: grid; gap: 10px; margin-bottom: 30px; }
 .planner-head h1 { font-size: clamp(38px, 5vw, 58px); margin: 0; }
-.tabs { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+.tabs { display: flex; flex-wrap: nowrap; gap: 4px; list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; position: relative; }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs li { flex: 1 0 auto; }
+.tabs li { flex: 1 0 auto; position: relative; z-index: 1; }
 .tabs button { width: 100%; font: 600 14.5px/1.2 var(--sans); padding: 12px 14px 11px; border: 1px solid var(--rule); border-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--paper-2); color: var(--muted); cursor: pointer; white-space: nowrap; text-align: left; }
 .tabs button span { font-family: var(--serif); font-size: 18px; margin-right: 6px; font-weight: 500; }
 .tabs button[aria-current="step"] { background: var(--sheet); color: var(--ink); position: relative; top: 1px; }
-.tabs button:disabled { cursor: not-allowed; opacity: .55; }
+.tabs.has-pill button[aria-current="step"] { background: transparent; }
+.tabs button::after { content: ""; display: inline-block; width: 7px; height: 12px; margin: 0 0 1px 8px; border: solid transparent; border-width: 0 2px 2px 0; transform: rotate(45deg); vertical-align: middle; }
+.tabs button[aria-current="step"]::after { border-color: var(--ok); }
+.tabs button:disabled { cursor: not-allowed; color: var(--muted); background: var(--paper-2); border-style: dashed; opacity: 1; }
+.tab-pill { position: absolute; left: 0; top: 0; width: 0; height: 0; background: var(--sheet); border: 1px solid var(--rule); border-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; pointer-events: none; z-index: 0; }
+.tab-pill.is-gliding.lead-right { transition: width .12s cubic-bezier(.2,.8,.2,1), left .16s .09s cubic-bezier(.2,.8,.2,1), top .16s, height .16s; }
+.tab-pill.is-gliding.lead-left { transition: left .12s cubic-bezier(.2,.8,.2,1), width .16s .09s cubic-bezier(.2,.8,.2,1), top .16s, height .16s; }
 .tabs .lbl { display: none; }
 @media (min-width: 760px) { .tabs .lbl { display: inline; } }
+.btn.is-progress { position: relative; min-width: 11.5em; color: transparent; pointer-events: none; }
+.btn-progress { position: absolute; left: 12px; right: 12px; top: 50%; height: 8px; margin-top: -4px; border-radius: 99px; background: rgba(246,248,254,.28); overflow: hidden; }
+.btn-line.is-progress .btn-progress { background: rgba(8,11,20,.12); }
+.btn-progress-fill { display: block; height: 100%; width: 0; background: var(--tint-50); border-radius: 99px; transition: width .22s cubic-bezier(.2,.8,.2,1); }
+.btn-line.is-progress .btn-progress-fill { background: var(--ink); }
+.calc-out { position: relative; }
+.calc-out.is-revealing .calc-result { position: relative; z-index: 0; }
+.calc-skel { position: absolute; inset: 0; padding: 14px 16px; border-radius: 8px; background: var(--paper); z-index: 1; overflow: hidden; }
+.calc-skel i { display: block; height: 12px; margin: 0 0 10px; border-radius: 4px; background: var(--tint-100); }
+.calc-skel i.k { width: 38%; height: 10px; }
+.calc-skel i.n { width: 46%; height: 28px; margin-bottom: 14px; }
+.calc-skel i.w { width: 92%; }
+.calc-skel i.m { width: 74%; }
+.calc-out.is-revealing .calc-skel { animation: calcReveal .22s linear forwards; }
+@keyframes calcReveal {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+.calc-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(246,248,254,.7), transparent); transform: translateX(-100%); animation: calcShimmer .22s linear forwards; }
+@keyframes calcShimmer { to { transform: translateX(100%); } }
 .desk { background: var(--sheet); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); padding: clamp(22px, 4vw, 44px); box-shadow: 0 40px 60px -50px rgba(8,11,20,.6); }
 .desk h2 { font-size: clamp(28px, 3.4vw, 38px); }
 .desk .step-intro { color: var(--muted); margin-bottom: 28px; max-width: 36em; }
@@ -517,6 +546,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .draft p, #rec p { max-width: 40em; }
 .draft .fine { font-size: 14.5px; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; }
+.actions .err { flex: 1 0 100%; margin: 0; }
 .also { margin: 16px 0 0; color: var(--ink-2); }
 .table-wrap { max-width: 100%; }
 .fund-grid > *, .article-grid > *, .hero-top > *, .foot-grid > *, .folder, .plan { min-width: 0; }
@@ -586,6 +616,10 @@ h1 { font-size: clamp(40px, 10vw, 80px); line-height: .98; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .plate.watch.in-view img, .folder { animation: none; opacity: 1; transform: none; }
+  html.plan-glide .plan-wrap, html.plan-glide .plan-wrap.is-in { transform: none; transition: none; }
+  .tab-pill, .tab-pill.is-gliding.lead-right, .tab-pill.is-gliding.lead-left { transition: none; }
+  .calc-out.is-revealing .calc-skel, .calc-skel::after { animation: none; }
+  .btn-progress-fill { transition: none; }
 }
 @media (min-width: 980px) {
   .hero-plate img { max-height: 640px; }
